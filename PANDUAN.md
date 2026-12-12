@@ -25,6 +25,9 @@ Data tersimpan per alamat. Kalau sebelumnya Anda sudah mengisi Cincin di tempat 
 ## Cadangan rutin
 Unduh file cadangan minimal seminggu sekali dan simpan di Google Drive atau kirim ke diri sendiri. Cincin akan mengingatkan kalau sudah lebih dari 7 hari sejak cadangan terakhir.
 
+## Hewan peliharaan
+Ketuk tombol "Rumah Pipo" di kartu Pipo di Beranda. Setiap kegiatan yang dicentang memberi makanan atau mainan di tas, lalu Anda berikan sendiri ke hewan. Hewan tumbuh dari keranjang sampai dewasa berdasarkan hari aktif (hari dengan progres minimal 50%): Bayi 1 hari, Kecil 14, Remaja 45, Dewasa 90. Pipo bisa diganti hewan lain selama 7 hari pertama atau sebelum tahap Kecil. Hewan kedua bisa diadopsi setelah hewan pertama dewasa. Hewan tidak pernah sakit atau mati.
+
 ## Batasan yang perlu diketahui
 - Pengingat hanya berbunyi selama Cincin terbuka atau baru saja ditinggal. Untuk pengingat yang tetap berbunyi saat aplikasi tertutup, Cincin perlu dibungkus menjadi aplikasi Android (APK).
 - Perubahan `index.html` otomatis terambil saat HP online. Kalau Anda mengubah file lain (ikon, huruf, `lucide.min.js`), naikkan angka versi di `sw.js` (misalnya `cincin-v15` jadi `cincin-v16`) lalu unggah ulang.
