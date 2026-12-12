@@ -210,7 +210,9 @@ details.card>summary{font:700 20px/1.2 Fraunces,Georgia,serif;list-style-positio
 .bag{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:8px}
 .bag button{background:var(--ac2);border:0;border-radius:12px;padding:8px 4px;min-height:74px;cursor:pointer;color:var(--tx);font:600 12.5px/1.25 Figtree,sans-serif;transition:transform .15s var(--ez)}
 .bag button:active{transform:scale(.94)}
-.bag button b{display:block;font-size:26px;line-height:1.2}
+.bag button b{display:block;height:44px}
+.bag button b img{width:44px;height:44px}
+.iti{width:22px;height:22px;vertical-align:-5px;margin:0 1px}
 .bag button span{display:block;color:var(--mu);font-weight:500}
 .spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}
 .spg button{background:var(--ac2);border:2px solid transparent;border-radius:12px;padding:6px;cursor:pointer;color:var(--tx);font:600 13px Figtree,sans-serif}
@@ -646,6 +648,7 @@ function canSwap(){const p=AP();return S.pets.length==1&&(petDays(p)<14||(p.intr
 function petSwap(sp){const p=AP();if(sp==p.sp||!canSwap())return;if(!confirm('Ganti '+p.name+' dengan '+SPC[sp][0]+'? Hari aktif yang sudah terkumpul tetap dihitung.'))return;const keep=p.name==SPC[p.sp][0];p.sp=sp;if(keep)p.name=SPC[sp][0];save();render()}
 function petAdopt(sp){if(!allAdult())return;if(!confirm('Adopsi '+SPC[sp][0]+'? Ia mulai dari keranjang dan menjadi hewan aktif di Beranda.'))return;const p=petNew(sp,T());S.pets.push(p);S.petA=p.id;save();render();window.scrollTo(0,0)}
 function petAct(id){S.petA=id;const p=AP();p.last=Date.now();save();render()}
+const itI=k=>`<img class='iti' src='./icons/barang/${k}.webp' alt=''>`;
 function petView(){const p=AP(),d=petDays(p),si=stIdx(d),st=STG[si],nx=STG[si+1],sp=SPC[p.sp],nm=esc(p.name);
 const mb=(l,v,c)=>`<div class='pml'><span>${l}</span><span>${v}</span></div><div class='pbar${c||''}'><i style='width:${v}%'></i></div>`;
 let o=`<p><button class='btn alt' onclick="go('dash')"><i data-lucide='arrow-left' class='ic'></i>Kembali</button></p><h1>Rumah ${nm}</h1><div class='mu'>${sp[1]} · ${st[2]} · ${d} hari aktif</div>
@@ -653,10 +656,10 @@ let o=`<p><button class='btn alt' onclick="go('dash')"><i data-lucide='arrow-lef
 o+=nx?`<div class='mu'>${si==0?`Selesaikan minimal 50% kegiatan dalam sehari supaya ${nm} bangun dari keranjang.`:`${nx[0]-d} hari aktif lagi menuju tahap ${nx[2]}. Hari aktif = hari dengan progres minimal 50%, tidak harus beruntun.`}</div><div class='pbar'><i style='width:${Math.round((d-st[0])/(nx[0]-st[0])*100)}%'></i></div>`:`<div class='mu'>${nm} sudah dewasa. Terima kasih sudah merawatnya dengan setia.</div>`;
 o+=`</div><div class='card'><h2>Kondisi</h2>${mb('Kenyang',p.full)}${mb('Gembira',p.joy,' j')}<div class='pml'><span>Ikatan</span><span>${p.bond}</span></div><div class='mu' style='margin-top:6px'>Kenyang dan Gembira turun pelan di siang hari, tapi tidak pernah di bawah 20. ${nm} tidak akan sakit atau pergi.</div></div>`;
 const its=Object.keys(IT).filter(k=>S.bag[k]>0);
-o+=`<div class='card'><h2>Tas</h2>${its.length?`<div class='mu'>Ketuk untuk memberikan. Favorit ${nm}: ${IT[sp[2]][0]} ${IT[sp[2]][1].toLowerCase()} (efek 1,5×).</div><div class='bag'>${its.map(k=>`<button onclick="feed('${k}',event)" aria-label='Berikan ${IT[k][1]}, sisa ${S.bag[k]}'><b>${IT[k][0]}</b>${IT[k][1]}<span>×${S.bag[k]}</span></button>`).join('')}</div>`:`<div class='mu'>Tas masih kosong. Selesaikan kegiatan untuk mendapatkan makanan dan mainan.</div>`}</div>`;
+o+=`<div class='card'><h2>Tas</h2>${its.length?`<div class='mu'>Ketuk untuk memberikan. Favorit ${nm}: ${itI(sp[2])} ${IT[sp[2]][1].toLowerCase()} (efek 1,5×).</div><div class='bag'>${its.map(k=>`<button onclick="feed('${k}',event)" aria-label='Berikan ${IT[k][1]}, sisa ${S.bag[k]}'><b><img src='./icons/barang/${k}.webp' alt=''></b>${IT[k][1]}<span>×${S.bag[k]}</span></button>`).join('')}</div>`:`<div class='mu'>Tas masih kosong. Selesaikan kegiatan untuk mendapatkan makanan dan mainan.</div>`}</div>`;
 o+=`<div class='card'><details><summary>Cara mendapatkan barang</summary><ul>
-<li>${IT.mangkuk[0]} Kebiasaan, setiap jam yang dicentang</li><li>${IT.air[0]} Berakar, ${IT.bola[0]} Bergerak, ${IT.buku[0]} Bertumbuh, ${IT.bagi[0]} Berbuah</li>
-<li>${IT.camilan[0]} Tugas Kuadran 2 · ${IT.biskuit[0]} Tugas Kuadran 1 dan 3 (maksimal 5 tugas sehari)</li><li>${IT.selimut[0]} Mengisi refleksi malam</li><li>${IT.kado[0]} Mengisi tinjauan mingguan</li><li>${IT.kue[0]} Menyelesaikan 100% dalam sehari</li></ul></details></div>`;
+<li>${itI('mangkuk')} Kebiasaan, setiap jam yang dicentang</li><li>${itI('air')} Berakar, ${itI('bola')} Bergerak, ${itI('buku')} Bertumbuh, ${itI('bagi')} Berbuah</li>
+<li>${itI('camilan')} Tugas Kuadran 2 · ${itI('biskuit')} Tugas Kuadran 1 dan 3 (maksimal 5 tugas sehari)</li><li>${itI('selimut')} Mengisi refleksi malam</li><li>${itI('kado')} Mengisi tinjauan mingguan</li><li>${itI('kue')} Menyelesaikan 100% dalam sehari</li></ul></details></div>`;
 o+=`<div class='card'><h2>Nama</h2><input type='text' maxlength='20' value='${nm}' aria-label='Nama hewan' onchange='petName(this.value)'></div>`;
 const grid=(fn,cur)=>`<div class='spg'>${Object.keys(SPC).map(k=>`<button onclick="${fn}('${k}')" aria-pressed='${k==cur}'><img src='./icons/hewan/${k}/${k=='pipo'?'3-kecil':'dasar'}.webp' alt='' loading='lazy'>${SPC[k][0]}</button>`).join('')}</div>`;
 if(canSwap())o+=`<div class='card'><h2>Pilih hewan</h2><div class='mu'>Anda masih bisa memilih hewan lain selama 7 hari pertama fitur ini, atau sampai ${nm} mencapai tahap Kecil (14 hari aktif). Hari aktif yang sudah terkumpul tetap terbawa.</div>${grid('petSwap',p.sp)}</div>`;
